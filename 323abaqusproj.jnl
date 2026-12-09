@@ -1,0 +1,406 @@
+# -*- coding: mbcs -*-
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Model-1'].ConstrainedSketch(name='__profile__', sheetSize=500.0)
+mdb.models['Model-1'].sketches['__profile__'].Line(point1=(-50.0, 0.0), point2=
+    (50.0, 0.0))
+mdb.models['Model-1'].sketches['__profile__'].HorizontalConstraint(
+    addUndoState=False, entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[2])
+mdb.models['Model-1'].sketches['__profile__'].Line(point1=(50.0, 0.0), point2=(
+    0.0, 180.0))
+mdb.models['Model-1'].sketches['__profile__'].Line(point1=(0.0, 180.0), point2=
+    (-75.0, 180.0))
+mdb.models['Model-1'].sketches['__profile__'].HorizontalConstraint(
+    addUndoState=False, entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[4])
+del mdb.models['Model-1'].sketches['__profile__']
+mdb.models['Model-1'].ConstrainedSketch(name='__profile__', sheetSize=500.0)
+mdb.models['Model-1'].sketches['__profile__'].Line(point1=(-50.0, 0.0), point2=
+    (0.0, 0.0))
+mdb.models['Model-1'].sketches['__profile__'].HorizontalConstraint(
+    addUndoState=False, entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[2])
+mdb.models['Model-1'].sketches['__profile__'].Line(point1=(0.0, 0.0), point2=(
+    0.0, 180.0))
+mdb.models['Model-1'].sketches['__profile__'].VerticalConstraint(addUndoState=
+    False, entity=mdb.models['Model-1'].sketches['__profile__'].geometry[3])
+mdb.models['Model-1'].sketches['__profile__'].PerpendicularConstraint(
+    addUndoState=False, entity1=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[2], entity2=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[3])
+mdb.models['Model-1'].sketches['__profile__'].Line(point1=(0.0, 180.0), point2=
+    (-75.0, 180.0))
+mdb.models['Model-1'].sketches['__profile__'].HorizontalConstraint(
+    addUndoState=False, entity=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[4])
+mdb.models['Model-1'].sketches['__profile__'].PerpendicularConstraint(
+    addUndoState=False, entity1=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[3], entity2=
+    mdb.models['Model-1'].sketches['__profile__'].geometry[4])
+mdb.models['Model-1'].Part(dimensionality=THREE_D, name='spar', type=
+    DEFORMABLE_BODY)
+mdb.models['Model-1'].parts['spar'].BaseShellExtrude(depth=2400.0, sketch=
+    mdb.models['Model-1'].sketches['__profile__'])
+del mdb.models['Model-1'].sketches['__profile__']
+mdb.models['Model-1'].Material(name='Al 7075 T6')
+mdb.models['Model-1'].materials['Al 7075 T6'].Elastic(table=((71700.0, 0.33), 
+    ))
+mdb.models['Model-1'].Material(name='Al 2024 T3')
+mdb.models['Model-1'].materials['Al 2024 T3'].Elastic(table=((73100.0, 0.33), 
+    ))
+mdb.models['Model-1'].HomogeneousShellSection(idealization=NO_IDEALIZATION, 
+    integrationRule=SIMPSON, material='Al 7075 T6', name='flange', 
+    nodalThicknessField='', numIntPts=5, poissonDefinition=DEFAULT, 
+    preIntegrate=OFF, temperature=GRADIENT, thickness=3.0, thicknessField='', 
+    thicknessModulus=None, thicknessType=UNIFORM, useDensity=OFF)
+mdb.models['Model-1'].HomogeneousShellSection(idealization=NO_IDEALIZATION, 
+    integrationRule=SIMPSON, material='Al 2024 T3', name='web', 
+    nodalThicknessField='', numIntPts=5, poissonDefinition=DEFAULT, 
+    preIntegrate=OFF, temperature=GRADIENT, thickness=3.0, thicknessField='', 
+    thicknessModulus=None, thicknessType=UNIFORM, useDensity=OFF)
+mdb.models['Model-1'].parts['spar'].Set(faces=
+    mdb.models['Model-1'].parts['spar'].faces.getSequenceFromMask(('[#5 ]', ), 
+    ), name='Set-1')
+mdb.models['Model-1'].parts['spar'].SectionAssignment(offset=0.0, offsetField=
+    '', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['spar'].sets['Set-1'], sectionName='flange', 
+    thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].parts['spar'].Set(faces=
+    mdb.models['Model-1'].parts['spar'].faces.getSequenceFromMask(('[#2 ]', ), 
+    ), name='Set-2')
+mdb.models['Model-1'].parts['spar'].SectionAssignment(offset=0.0, offsetField=
+    '', offsetType=MIDDLE_SURFACE, region=
+    mdb.models['Model-1'].parts['spar'].sets['Set-2'], sectionName='web', 
+    thicknessAssignment=FROM_SECTION)
+mdb.models['Model-1'].rootAssembly.DatumCsysByDefault(CARTESIAN)
+mdb.models['Model-1'].rootAssembly.Instance(dependent=ON, name='spar-1', part=
+    mdb.models['Model-1'].parts['spar'])
+mdb.models['Model-1'].rootAssembly.rotate(angle=90.0, axisDirection=(0.0, 1.0, 
+    0.0), axisPoint=(0.0, 0.0, 0.0), instanceList=('spar-1', ))
+mdb.models['Model-1'].rootAssembly.ReferencePoint(point=(2400.0, 90.0, 0.0))
+mdb.models['Model-1'].StaticStep(name='Step-1', previous='Initial')
+mdb.models['Model-1'].fieldOutputRequests['F-Output-1'].setValues(variables=(
+    'S', 'U', 'UR', 'RF'))
+mdb.models['Model-1'].Coupling(alpha=0.0, controlPoint=Region(referencePoints=(
+    mdb.models['Model-1'].rootAssembly.referencePoints[4], )), couplingType=
+    KINEMATIC, influenceRadius=WHOLE_SURFACE, localCsys=None, name=
+    'Constraint-1', surface=Region(
+    edges=mdb.models['Model-1'].rootAssembly.instances['spar-1'].edges.getSequenceFromMask(
+    mask=('[#91 ]', ), )), u1=ON, u2=ON, u3=ON, ur1=ON, ur2=ON, ur3=ON)
+mdb.models['Model-1'].EncastreBC(createStepName='Initial', localCsys=None, 
+    name='root', region=Region(
+    edges=mdb.models['Model-1'].rootAssembly.instances['spar-1'].edges.getSequenceFromMask(
+    mask=('[#244 ]', ), )))
+mdb.models['Model-1'].ConcentratedForce(cf2=3000.0, cf3=450.0, createStepName=
+    'Step-1', distributionType=UNIFORM, field='', localCsys=None, name=
+    'tip load', region=Region(referencePoints=(
+    mdb.models['Model-1'].rootAssembly.referencePoints[4], )))
+mdb.models['Model-1'].parts['spar'].seedPart(deviationFactor=0.1, 
+    minSizeFactor=0.1, size=10.0)
+mdb.models['Model-1'].parts['spar'].setMeshControls(elemShape=QUAD, regions=
+    mdb.models['Model-1'].parts['spar'].faces.getSequenceFromMask(('[#7 ]', ), 
+    ), technique=STRUCTURED)
+mdb.models['Model-1'].parts['spar'].setElementType(elemTypes=(ElemType(
+    elemCode=S4R, elemLibrary=STANDARD, secondOrderAccuracy=OFF, 
+    hourglassControl=DEFAULT), ElemType(elemCode=S3, elemLibrary=STANDARD)), 
+    regions=(mdb.models['Model-1'].parts['spar'].faces.getSequenceFromMask((
+    '[#7 ]', ), ), ))
+mdb.models['Model-1'].parts['spar'].generateMesh()
+mdb.models['Model-1'].rootAssembly.regenerate()
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-1', modelPrint=OFF, name=
+    'spar_run_a', nodalOutputPrecision=SINGLE, numCpus=1, numGPUs=0, queue=None
+    , resultsFormat=ODB, scratch='', type=ANALYSIS, userSubroutine='', 
+    waitHours=0, waitMinutes=0)
+mdb.jobs['spar_run_a'].submit(consistencyChecking=OFF, datacheckJob=True)
+mdb.jobs['spar_run_a']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'spar_run_a', 'clientHost': 'TL-206-03', 'handle': 0})
+mdb.jobs['spar_run_a']._Message(ODB_FILE, {'file': 'C:\\TEMP\\spar_run_a.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(COMPLETED, {
+    'message': 'Analysis phase complete', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'spar_run_a', 'clientHost': 'TL-206-03', 'handle': 256})
+mdb.jobs['spar_run_a']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(MEMORY_ESTIMATE, {'memory': 87.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(PHYSICAL_MEMORY, {'physical_memory': 32001.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(MINIMUM_MEMORY, {'minimum_memory': 28.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(COMPLETED, {
+    'message': 'Analysis phase complete', 'phase': STANDARD_PHASE, 
+    'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(JOB_COMPLETED, {
+    'time': 'Wed Dec  9 11:12:03 2026', 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a'].submit(consistencyChecking=OFF)
+mdb.jobs['spar_run_a']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'spar_run_a', 'clientHost': 'TL-206-03', 'handle': 0})
+mdb.jobs['spar_run_a']._Message(ODB_FILE, {'file': 'C:\\TEMP\\spar_run_a.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(COMPLETED, {
+    'message': 'Analysis phase complete', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'spar_run_a', 'clientHost': 'TL-206-03', 'handle': 17616})
+mdb.jobs['spar_run_a']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(MEMORY_ESTIMATE, {'memory': 132.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(PHYSICAL_MEMORY, {'physical_memory': 32001.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(MINIMUM_MEMORY, {'minimum_memory': 28.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(ODB_FRAME, {'step': 0, 'frame': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(STATUS, {'step': 1, 'increment': 1, 
+    'attempts': 1, 'severe': 0, 'equilibrium': 1, 'iterations': 1, 
+    'totalTime': 1.0, 'stepTime': 1.0, 'timeIncrement': 1.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(END_STEP, {'stepId': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(COMPLETED, {
+    'message': 'Analysis phase complete', 'phase': STANDARD_PHASE, 
+    'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(JOB_COMPLETED, {
+    'time': 'Wed Dec  9 11:12:39 2026', 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a'].submit(consistencyChecking=OFF)
+mdb.jobs['spar_run_a']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'spar_run_a', 'clientHost': 'TL-206-03', 'handle': 0})
+mdb.jobs['spar_run_a']._Message(ODB_FILE, {'file': 'C:\\TEMP\\spar_run_a.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(COMPLETED, {
+    'message': 'Analysis phase complete', 'phase': BATCHPRE_PHASE, 
+    'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'spar_run_a', 'clientHost': 'TL-206-03', 'handle': 21808})
+mdb.jobs['spar_run_a']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(MEMORY_ESTIMATE, {'memory': 132.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(PHYSICAL_MEMORY, {'physical_memory': 32001.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(MINIMUM_MEMORY, {'minimum_memory': 28.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(ODB_FRAME, {'step': 0, 'frame': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(STATUS, {'step': 1, 'increment': 1, 
+    'attempts': 1, 'severe': 0, 'equilibrium': 1, 'iterations': 1, 
+    'totalTime': 1.0, 'stepTime': 1.0, 'timeIncrement': 1.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(END_STEP, {'stepId': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(COMPLETED, {
+    'message': 'Analysis phase complete', 'phase': STANDARD_PHASE, 
+    'jobName': 'spar_run_a'})
+mdb.jobs['spar_run_a']._Message(JOB_COMPLETED, {
+    'time': 'Wed Dec  9 11:24:15 2026', 'jobName': 'spar_run_a'})
+mdb.Model(name='Model-B', objectToCopy=mdb.models['Model-1'])
+mdb.models['Model-B'].rootAssembly.features['RP-1'].setValues(yValue=128.7, 
+    zValue=-18.49)
+mdb.models['Model-B'].rootAssembly.regenerate()
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-B', modelPrint=OFF, name=
+    'Job-2', nodalOutputPrecision=SINGLE, numCpus=1, numGPUs=0, queue=None, 
+    resultsFormat=ODB, scratch='', type=ANALYSIS, userSubroutine='', waitHours=
+    0, waitMinutes=0)
+mdb.jobs['Job-2'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-2']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'Job-2', 'clientHost': 'TL-206-03', 'handle': 0})
+mdb.jobs['Job-2']._Message(ODB_FILE, {'file': 'C:\\TEMP\\Job-2.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2', 'clientHost': 'TL-206-03', 'handle': 22008})
+mdb.jobs['Job-2']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(MEMORY_ESTIMATE, {'memory': 132.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(PHYSICAL_MEMORY, {'physical_memory': 32001.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(MINIMUM_MEMORY, {'minimum_memory': 28.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(ODB_FRAME, {'step': 0, 'frame': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(STATUS, {'step': 1, 'increment': 1, 'attempts': 1, 
+    'severe': 0, 'equilibrium': 2, 'iterations': 2, 'totalTime': 1.0, 
+    'stepTime': 1.0, 'timeIncrement': 1.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(END_STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(JOB_COMPLETED, {'time': 'Wed Dec  9 12:00:25 2026', 
+    'jobName': 'Job-2'})
+# Save by tearndt2 on 2026_12_09-12.18.49; build 2025 2024_09_20-08.00.46 RELr427 198590
+from part import *
+from material import *
+from section import *
+from assembly import *
+from step import *
+from interaction import *
+from load import *
+from mesh import *
+from optimization import *
+from job import *
+from sketch import *
+from visualization import *
+from connectorBehavior import *
+mdb.models['Model-1'].rootAssembly.ReferencePoint(point=
+    mdb.models['Model-1'].rootAssembly.referencePoints[4])
+mdb.models['Model-B'].rootAssembly.features['RP-1'].setValues(zValue=-18.5)
+mdb.models['Model-B'].rootAssembly.regenerate()
+del mdb.jobs['Job-2']
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-B', modelPrint=OFF, name=
+    'Job-2', nodalOutputPrecision=SINGLE, numCpus=1, numGPUs=0, queue=None, 
+    resultsFormat=ODB, scratch='', type=ANALYSIS, userSubroutine='', waitHours=
+    0, waitMinutes=0)
+mdb.jobs['Job-2'].submit(consistencyChecking=OFF, datacheckJob=True)
+mdb.jobs['Job-2']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'Job-2', 'clientHost': 'TL-206-18', 'handle': 0})
+mdb.jobs['Job-2']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\tearndt2\\Downloads\\Job-2.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2', 'clientHost': 'TL-206-18', 'handle': 20984})
+mdb.jobs['Job-2']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(MEMORY_ESTIMATE, {'memory': 87.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(PHYSICAL_MEMORY, {'physical_memory': 32001.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(MINIMUM_MEMORY, {'minimum_memory': 28.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(JOB_COMPLETED, {'time': 'Wed Dec  9 15:37:39 2026', 
+    'jobName': 'Job-2'})
+mdb.jobs['Job-2'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-2']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'Job-2', 'clientHost': 'TL-206-18', 'handle': 0})
+mdb.jobs['Job-2']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\tearndt2\\Downloads\\Job-2.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2', 'clientHost': 'TL-206-18', 'handle': 21216})
+mdb.jobs['Job-2']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(MEMORY_ESTIMATE, {'memory': 132.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(PHYSICAL_MEMORY, {'physical_memory': 32001.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(MINIMUM_MEMORY, {'minimum_memory': 28.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(ODB_FRAME, {'step': 0, 'frame': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(STATUS, {'step': 1, 'increment': 1, 'attempts': 1, 
+    'severe': 0, 'equilibrium': 1, 'iterations': 1, 'totalTime': 1.0, 
+    'stepTime': 1.0, 'timeIncrement': 1.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(END_STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-2'})
+mdb.jobs['Job-2']._Message(JOB_COMPLETED, {'time': 'Wed Dec  9 15:38:12 2026', 
+    'jobName': 'Job-2'})
+mdb.models['Model-B'].rootAssembly.features['RP-1'].setValues(yValue=90.0, 
+    zValue=0.0)
+mdb.models['Model-B'].rootAssembly.regenerate()
+mdb.Job(atTime=None, contactPrint=OFF, description='', echoPrint=OFF, 
+    explicitPrecision=SINGLE, getMemoryFromAnalysis=True, historyPrint=OFF, 
+    memory=90, memoryUnits=PERCENTAGE, model='Model-1', modelPrint=OFF, name=
+    'Job-3', nodalOutputPrecision=SINGLE, numCpus=1, numGPUs=0, queue=None, 
+    resultsFormat=ODB, scratch='', type=ANALYSIS, userSubroutine='', waitHours=
+    0, waitMinutes=0)
+mdb.jobs['Job-3'].submit(consistencyChecking=OFF, datacheckJob=True)
+mdb.jobs['Job-3']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'Job-3', 'clientHost': 'TL-206-18', 'handle': 0})
+mdb.jobs['Job-3']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\tearndt2\\Downloads\\Job-3.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'Job-3', 'clientHost': 'TL-206-18', 'handle': 16492})
+mdb.jobs['Job-3']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(MEMORY_ESTIMATE, {'memory': 87.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(PHYSICAL_MEMORY, {'physical_memory': 32001.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(MINIMUM_MEMORY, {'minimum_memory': 28.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(JOB_COMPLETED, {'time': 'Wed Dec  9 15:51:09 2026', 
+    'jobName': 'Job-3'})
+mdb.jobs['Job-3'].submit(consistencyChecking=OFF)
+mdb.jobs['Job-3']._Message(STARTED, {'phase': BATCHPRE_PHASE, 
+    'jobName': 'Job-3', 'clientHost': 'TL-206-18', 'handle': 0})
+mdb.jobs['Job-3']._Message(ODB_FILE, {
+    'file': 'C:\\Users\\tearndt2\\Downloads\\Job-3.odb', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': BATCHPRE_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(STARTED, {'phase': STANDARD_PHASE, 
+    'jobName': 'Job-3', 'clientHost': 'TL-206-18', 'handle': 16408})
+mdb.jobs['Job-3']._Message(STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(ODB_FRAME, {'step': 0, 'frame': 0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(MEMORY_ESTIMATE, {'memory': 132.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(PHYSICAL_MEMORY, {'physical_memory': 32001.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(MINIMUM_MEMORY, {'minimum_memory': 28.0, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(ODB_FRAME, {'step': 0, 'frame': 1, 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(STATUS, {'step': 1, 'increment': 1, 'attempts': 1, 
+    'severe': 0, 'equilibrium': 1, 'iterations': 1, 'totalTime': 1.0, 
+    'stepTime': 1.0, 'timeIncrement': 1.0, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(END_STEP, {'stepId': 1, 'phase': STANDARD_PHASE, 
+    'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(COMPLETED, {'message': 'Analysis phase complete', 
+    'phase': STANDARD_PHASE, 'jobName': 'Job-3'})
+mdb.jobs['Job-3']._Message(JOB_COMPLETED, {'time': 'Wed Dec  9 15:51:43 2026', 
+    'jobName': 'Job-3'})
+# Save by tearndt2 on 2026_12_09-16.05.26; build 2025 2024_09_20-08.00.46 RELr427 198590
